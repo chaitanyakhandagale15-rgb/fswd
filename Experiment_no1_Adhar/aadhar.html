@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aadhaar Generator</title>
+
+<style>
+body{
+    background:#ccc;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ===== FORM ===== */
+.form-box{
+    background:white;
+    padding:15px;
+    width:650px;
+    margin:20px auto;
+    display:grid;
+    gap:8px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+.form-box input,.form-box textarea,.form-box select{
+    padding:8px;
+}
+.form-box button{
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* ===== A4 ===== */
+.a4-container{
+    width:297mm;
+    height:210mm;
+    background:white;
+    position:relative;
+    margin:auto;
+}
+
+/* ===== TOP ===== */
+.letter-half{
+    position:absolute;
+    top:0;
+    width:100%;
+    height:150mm;
+    display:flex;
+}
+.quadrant{
+    width:50%;
+    height:100%;
+    padding:10mm 12mm 22mm 12mm;
+    box-sizing:border-box;
+    position:relative;
+}
+.left{border-right:1px dashed #999;}
+
+.header-logos{display:flex;justify-content:space-between;}
+.emblem,.logo{height:18mm;}
+
+.banner{
+    text-align:center;
+    color:white;
+    height:11mm;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:3mm;
+    font-size:13px;
+}
+.orange{background:#f58220;}
+.green{background:#2e7d32;}
+
+.address-section{margin-top:6mm;font-size:12px;}
+
+.large-qr{position:absolute;right:12mm;bottom:22mm;width:40mm;}
+
+.bottom-number{
+    position:absolute;
+    bottom:10mm;
+    width:100%;
+    text-align:center;
+}
+.number-big{font-size:22px;font-weight:bold;}
+.tagline{border-top:1px solid #c0392b;color:#c0392b;font-weight:bold;margin-top:2mm;padding-top:2mm}
+
+/* instructions */
+.info-title{margin-top:5mm;font-size:14px;font-weight:bold;}
+.instruction-box{margin-top:4mm;font-size:12px;line-height:1.4;}
+.inst.marathi li{color:#c0392b;margin-bottom:2mm;}
+.inst.english{margin-top:4mm;}
+.inst.english li{color:#000;margin-bottom:2mm;}
+
+.cut-line{position:absolute;top:150mm;width:100%;border-top:1px dashed #999;}
+
+/* ===== CARDS ===== */
+.cards-half{
+    position:absolute;
+    top:150mm;
+    width:100%;
+    height:60mm;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.id-card{
+    width:86mm;height:54mm;border:1px solid #333;border-radius:4px;position:relative;
+}
+.card-top{display:flex;justify-content:space-between;padding:2px 5px;font-size:9px;border-bottom:1px solid orange;}
+.green-bg{background:#2e7d32;color:white;justify-content:center;}
+.card-body{display:flex;padding:4px;}
+.photo{width:25mm;height:30mm;border:1px solid #ccc;margin-right:6px;}
+.details{font-size:10px;}
+.small-qr{position:absolute;right:5mm;bottom:18mm;width:22mm;}
+.card-footer{position:absolute;bottom:0;width:100%;text-align:center;border-top:1px solid #c0392b;}
+.num{font-size:16px;font-weight:bold;}
+.v{font-size:8px;}
+.t{color:#c0392b;font-weight:bold;font-size:10px;}
+
+@media print{
+body{background:white}
+.form-box{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= FORM ================= -->
+<div class="form-box">
+<h2>Aadhaar Generator</h2>
+<input id="name" placeholder="Full Name">
+<input id="dob" type="date">
+<select id="gender"><option>MALE</option><option>FEMALE</option><option>OTHER</option></select>
+<textarea id="address" placeholder="Full Address"></textarea>
+<input id="enroll" placeholder="Enrolment Number">
+<label>Upload Photo</label>
+<input id="photoInput" type="file" accept="image/*">
+<button onclick="generateAadhaar()">Generate Aadhaar</button>
+<button onclick="window.print()">Print</button>
+</div>
+
+<!-- ================= AADHAAR ================= -->
+<div class="a4-container">
+
+<div class="letter-half">
+<div class="quadrant left">
+<div class="header-logos">
+<img src="./img/ashoka-emblem.webp" class="emblem">
+<img src="./img/udai.png" class="logo">
+</div>
+
+<div class="banner orange">भारत सरकार / Government of India</div>
+<div class="banner green">Unique Identification Authority of India</div>
+
+<div class="address-section" id="outAddress">Address Here</div>
+
+<div class="bottom-number">
+<div class="number-big" id="aadhaarNumber">XXXX XXXX XXXX</div>
+<div class="vid" id="vidNumber">VID : XXXX XXXX XXXX XXXX</div>
+<div class="tagline">माझे आधार, माझी ओळख</div>
+</div>
+</div>
+
+<div class="quadrant right">
+
+<div class="header-logos">
+<img src="./img/ashoka-emblem.webp" class="emblem">
+<img src="./img/udai.png" class="logo">
+</div>
+
+<h3 class="info-title">माहिती / INFORMATION</h3>
+
+<div class="instruction-box">
+
+<ul class="inst marathi">
+<li>आधार हा ओळखीचा पुरावा आहे, नागरिकत्वाचा नाही.</li>
+<li>आधार अद्वितीय आणि सुरक्षित आहे.</li>
+<li>QR कोड वापरून पडताळणी करा.</li>
+<li>मोबाईल क्रमांक अद्ययावत ठेवा.</li>
+<li>सरकारी सेवा मिळवा.</li>
+<li>संमती आवश्यक आहे.</li>
+<li>VID वापरा.</li>
+<li>10 वर्षांनी अपडेट करा.</li>
+<li>mAadhaar अ‍ॅप वापरा.</li>
+<li>बायोमेट्रिक्स लॉक/अनलॉक करा.</li>
+</ul>
+
+<ul class="inst english">
+<li>Aadhaar is proof of identity, not citizenship.</li>
+<li>Aadhaar is unique and secure.</li>
+<li>Verify using QR code.</li>
+<li>Keep mobile updated.</li>
+<li>Use Govt services.</li>
+<li>Consent mandatory.</li>
+<li>Use VID.</li>
+<li>Update every 10 years.</li>
+<li>Use mAadhaar.</li>
+<li>Lock biometrics.</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<div class="cut-line"></div>
+
+<div class="cards-half">
+
+<div class="id-card">
+<div class="card-top">
+<img src="./img/ashoka-emblem.webp" height="18">
+<span>Govt. of India</span>
+<img src="./img/udai.png" height="18">
+</div>
+<div class="card-body">
+<img id="profilePhoto" class="photo">
+<div class="details">
+<b id="outName">Name</b><br>
+DOB: <span id="outDOB">--</span><br>
+<span id="outGender">--</span>
+</div>
+</div>
+<div class="card-footer">
+<div class="num" id="cardNumber">XXXX XXXX XXXX</div>
+<div class="v" id="cardVID">VID</div>
+<div class="t">माझे आधार, माझी ओळख</div>
+</div>
+</div>
+
+<div class="id-card">
+<div class="card-top green-bg">UIDAI</div>
+<div class="card-body">
+<div class="details" id="cardAddress">Address</div>
+<img src="./img/qr.jpg" class="small-qr">
+</div>
+<div class="card-footer">
+<div class="num" id="cardNumber2">XXXX XXXX XXXX</div>
+<div class="v">1947 | help@uidai.gov.in | www.uidai.gov.in</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function rand(n){return Math.floor(Math.random()*n)}
+function gen12(){return Array.from({length:12},()=>rand(10)).join('').replace(/(\d{4})(?=\d)/g,'$1 ')}
+function gen16(){return Array.from({length:16},()=>rand(10)).join('').replace(/(\d{4})(?=\d)/g,'$1 ')}
+
+function generateAadhaar(){
+let name=nameEl.value;
+let dob=dobEl.value.split('-').reverse().join('/');
+let gender=genderEl.value;
+let addr=addressEl.value;
+let aad=gen12();
+let vid=gen16();
+
+outName.innerText=name;
+outDOB.innerText=dob;
+outGender.innerText=gender;
+outAddress.innerText=addr;
+cardAddress.innerText=addr;
+
+aadhaarNumber.innerText=aad;
+cardNumber.innerText=aad;
+cardNumber2.innerText=aad;
+vidNumber.innerText="VID : "+vid;
+cardVID.innerText="VID : "+vid;
+}
+
+photoInput.onchange=e=>{
+let file=e.target.files[0];
+if(file){
+let r=new FileReader();
+r.onload=ev=>profilePhoto.src=ev.target.result;
+r.readAsDataURL(file);
+}
+}
+
+const nameEl=document.getElementById('name');
+const dobEl=document.getElementById('dob');
+const genderEl=document.getElementById('gender');
+const addressEl=document.getElementById('address');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Voter Registration Form</title>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg,#4facfe,#00f2fe);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+    }
+
+    .container{
+        background:white;
+        padding:25px;
+        width:420px;
+        border-radius:12px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    h2{
+        text-align:center;
+        color:#333;
+        margin-bottom:20px;
+    }
+
+    label{
+        font-weight:bold;
+        display:block;
+        margin-top:10px;
+    }
+
+    input, select, textarea{
+        width:100%;
+        padding:8px;
+        margin-top:5px;
+        border-radius:6px;
+        border:1px solid #aaa;
+        font-size:14px;
+    }
+
+    input:focus, select:focus, textarea:focus{
+        border-color:#4facfe;
+        outline:none;
+        box-shadow:0 0 5px #4facfe;
+    }
+
+    .error{
+        color:red;
+        font-size:12px;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        margin-top:18px;
+        background:#4facfe;
+        border:none;
+        color:white;
+        font-size:16px;
+        border-radius:8px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#2c8cf0;
+    }
+
+    .success{
+        text-align:center;
+        color:green;
+        font-weight:bold;
+        margin-top:10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Voter Registration Form</h2>
+
+<form id="voterForm">
+
+<label>Full Name</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<div class="error" id="dobError"></div>
+
+<label>Gender</label>
+<select id="gender">
+    <option value="">Select</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+</select>
+<div class="error" id="genderError"></div>
+
+<label>Aadhaar Number</label>
+<input type="text" id="aadhaar" maxlength="12">
+<div class="error" id="aadhaarError"></div>
+
+<label>Mobile Number</label>
+<input type="text" id="mobile" maxlength="10">
+<div class="error" id="mobileError"></div>
+
+<label>Email</label>
+<input type="text" id="email">
+<div class="error" id="emailError"></div>
+
+<label>Address</label>
+<textarea id="address"></textarea>
+<div class="error" id="addressError"></div>
+
+<button type="submit">Register</button>
+
+<div class="success" id="successMsg"></div>
+
+</form>
+</div>
+
+<script>
+document.getElementById("voterForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(el=>el.innerText="");
+    document.getElementById("successMsg").innerText="";
+
+    let name = document.getElementById("name").value.trim();
+    let dob = document.getElementById("dob").value;
+    let gender = document.getElementById("gender").value;
+    let aadhaar = document.getElementById("aadhaar").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let address = document.getElementById("address").value.trim();
+
+    let valid = true;
+
+    // Name validation
+    if(name.length < 3){
+        document.getElementById("nameError").innerText="Enter valid name (min 3 chars)";
+        valid=false;
+    }
+
+    // Age validation (18+)
+    if(!dob){
+        document.getElementById("dobError").innerText="Select date of birth";
+        valid=false;
+    }else{
+        let birthDate = new Date(dob);
+        let today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        let m = today.getMonth() - birthDate.getMonth();
+
+        if(m < 0 || (m === 0 && today.getDate() < birthDate.getDate())){
+            age--;
+        }
+
+        if(age < 18){
+            document.getElementById("dobError").innerText="You must be 18+ to vote";
+            valid=false;
+        }
+    }
+
+    // Gender
+    if(gender===""){
+        document.getElementById("genderError").innerText="Select gender";
+        valid=false;
+    }
+
+    // Aadhaar (12 digits)
+    if(!/^\d{12}$/.test(aadhaar)){
+        document.getElementById("aadhaarError").innerText="Aadhaar must be 12 digits";
+        valid=false;
+    }
+
+    // Mobile (10 digits)
+    if(!/^[6-9]\d{9}$/.test(mobile)){
+        document.getElementById("mobileError").innerText="Enter valid Indian mobile number";
+        valid=false;
+    }
+
+    // Email
+    if(!/^\S+@\S+\.\S+$/.test(email)){
+        document.getElementById("emailError").innerText="Invalid email format";
+        valid=false;
+    }
+
+    // Address
+    if(address.length < 10){
+        document.getElementById("addressError").innerText="Enter complete address";
+        valid=false;
+    }
+
+    // If all valid
+    if(valid){
+        document.getElementById("successMsg").innerText=
+        "Registration Successful! You are eligible to vote.";
+        document.getElementById("voterForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>

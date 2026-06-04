@@ -1,0 +1,2 @@
+Updated content of demo.txt
+New line added using appendFile.

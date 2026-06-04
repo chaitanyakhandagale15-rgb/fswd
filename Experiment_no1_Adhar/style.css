@@ -1,0 +1,105 @@
+body{
+    background:#ccc;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* A4 SHEET */
+.a4-container{
+    width:297mm;
+    height:210mm;
+    background:white;
+    position:relative;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+/* TOP HALF */
+.letter-half{
+    position:absolute;
+    top:0;
+    width:100%;
+    height:148mm;
+    display:flex;
+    border-bottom:1px dashed #999;
+}
+
+.quadrant{
+    width:50%;
+    height:100%;
+    padding:10mm 12mm 28mm 12mm;
+    box-sizing:border-box;
+    position:relative;
+}
+.left{border-right:1px dashed #999;}
+
+/* logos */
+.header-logos{display:flex;justify-content:space-between;}
+.emblem,.logo{height:18mm;}
+.info-logos{margin-bottom:3mm;}
+
+/* banners */
+.banner{
+    text-align:center;
+    color:white;
+    height:11mm;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:3mm;
+    font-size:13px;
+}
+.orange{background:#f58220;}
+.green{background:#2e7d32;}
+
+.address-section{margin-top:6mm;font-size:12px;line-height:1.5;}
+
+.large-qr{position:absolute;right:12mm;bottom:26mm;width:40mm;}
+
+.bottom-number{position:absolute;bottom:14mm;width:100%;text-align:center;}
+.number-big{font-size:22px;font-weight:bold;}
+.tagline{border-top:1px solid #c0392b;color:#c0392b;font-weight:bold;margin-top:2mm;padding-top:2mm}
+
+/* info */
+.info-header{font-weight:bold;margin:4mm 0;}
+.info-columns{display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-size:12px;}
+.info.marathi li{color:#c0392b;margin-bottom:2mm;}
+.info.english li{margin-bottom:2mm;}
+
+/* fold line */
+.cut-line{position:absolute;top:147.5mm;width:100%;text-align:center;color:#aaa;font-size:12px;}
+
+/* cards */
+.cards-half{
+    position:absolute;
+    bottom:8mm;
+    width:100%;
+    height:60mm;
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+}
+
+.id-card{
+    width:86mm;height:54mm;border:1px solid #333;border-radius:4px;position:relative;overflow:hidden;
+}
+
+.card-top{display:flex;justify-content:space-between;align-items:center;padding:2px 5px;font-size:9px;border-bottom:1px solid orange;}
+.green-bg{background:#2e7d32;color:white;justify-content:center;}
+
+.card-body{display:flex;padding:4px;}
+.photo{width:25mm;height:30mm;border:1px solid #ccc;margin-right:6px;}
+.details{font-size:10px;}
+
+.small-qr{position:absolute;right:5mm;bottom:18mm;width:22mm;}
+
+.card-footer{position:absolute;bottom:0;width:100%;text-align:center;border-top:1px solid #c0392b;}
+.num{font-size:16px;font-weight:bold;}
+.v{font-size:8px;}
+.t{color:#c0392b;font-weight:bold;font-size:10px;}
+
+@media print{
+    body{background:white;padding:0}
+    .a4-container{box-shadow:none}
+}
